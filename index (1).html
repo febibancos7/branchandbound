@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Branch and Bound Interactive Solver</title>
+  <meta name="description" content="Step by step Branch and Bound tool for Integer Programming problems.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <p class="eyebrow">Foundations of Optimization · Extra Credit</p>
+    <h1>Branch and Bound <em>interactive solver</em></h1>
+    <p class="lead">Solve an Integer Program one node at a time. Each step solves a linear program, then branches, prunes or records an integer solution. Click any node in the tree to inspect it.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>1 · The problem</h2>
+      <div class="two">
+        <div>
+          <div id="problemView"></div>
+          <p class="note">All variables are nonnegative integers.</p>
+        </div>
+        <div>
+          <label for="problemInput" class="label">Edit the problem (optional)</label>
+          <textarea id="problemInput" rows="6" spellcheck="false" aria-describedby="hint"></textarea>
+          <p id="hint" class="note">First line starts with Maximize or Minimize. Put one constraint on each line. Use x1, x2, x3 and so on. Operators allowed are &lt;=, &gt;= and =.</p>
+          <p id="problemError" class="error" hidden></p>
+          <button id="loadBtn" class="btn primary" type="button">Load problem</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2 · LP relaxation</h2>
+      <div id="relaxView"></div>
+    </section>
+
+    <section class="card">
+      <h2>3 · Run the algorithm</h2>
+      <div class="controls">
+        <button id="backBtn" class="btn" type="button">← Back</button>
+        <button id="stepBtn" class="btn primary" type="button">Step →</button>
+        <button id="playBtn" class="btn" type="button">Play</button>
+        <button id="endBtn" class="btn" type="button">Run to the end</button>
+        <button id="resetBtn" class="btn" type="button">Restart</button>
+      </div>
+      <div class="options">
+        <label>Node selection
+          <select id="nodeRule">
+            <option value="dfs">Depth first</option>
+            <option value="bfs">Breadth first</option>
+            <option value="best">Best bound first</option>
+          </select>
+        </label>
+        <label>Branching variable
+          <select id="branchRule">
+            <option value="first">First fractional variable</option>
+            <option value="most">Most fractional variable</option>
+          </select>
+        </label>
+        <label>Play speed
+          <select id="speed">
+            <option value="1200">Slow</option>
+            <option value="600" selected>Medium</option>
+            <option value="200">Fast</option>
+          </select>
+        </label>
+      </div>
+      <p class="note">Keyboard shortcuts. Right arrow takes a step. Left arrow goes back. Changing a rule restarts the search.</p>
+      <div id="stats" class="stats"></div>
+    </section>
+
+    <section class="card">
+      <h2>4 · Search tree</h2>
+      <div class="legend" aria-label="Legend">
+        <span><i class="sw pending"></i>Waiting</span>
+        <span><i class="sw branched"></i>Fractional, branched</span>
+        <span><i class="sw integer"></i>Integer solution</span>
+        <span><i class="sw pruned"></i>Pruned by bound</span>
+        <span><i class="sw infeasible"></i>Infeasible</span>
+        <span>★ Best integer solution</span>
+      </div>
+      <div id="treeWrap" class="tree-wrap">
+        <svg id="tree" role="img" aria-label="Branch and Bound search tree"></svg>
+      </div>
+
+      <div class="inspect">
+        <div id="details" class="panel"></div>
+        <div id="plotBox" class="panel">
+          <h3>Feasible region of the selected node</h3>
+          <svg id="plot" viewBox="0 0 400 400" role="img" aria-label="Feasible region plot"></svg>
+          <p class="note">Shaded area is the LP feasible region at this node. Dark dots are integer points still allowed. Light dots were cut off by branching. The blue dot is the LP optimum and the dashed line is the objective through it.</p>
+        </div>
+      </div>
+
+      <h3>Step log</h3>
+      <ol id="log" class="log"></ol>
+    </section>
+
+    <section class="card">
+      <h2>5 · Final results</h2>
+      <div id="results"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Student project for the Foundations of Optimization course. The LP solver and the Branch and Bound logic are written in plain JavaScript with no libraries.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
